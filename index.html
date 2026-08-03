@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="GLACIAR — Ein Studio für zukunftssichere Produkte, Marken und Erlebnisse. Gefroren in der Zukunft. Geschmiedet im Jetzt." />
+  <title>GLACIAR — Frozen in the Future</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/css/style.css" />
+</head>
+<body>
+  <!-- WebGL Canvas Background -->
+  <canvas id="webgl-canvas"></canvas>
+
+  <!-- Custom Cursor -->
+  <div class="cursor" id="cursor">
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
+  </div>
+
+  <!-- Noise Overlay -->
+  <div class="noise"></div>
+
+  <!-- Loader -->
+  <div class="loader" id="loader">
+    <div class="loader-inner">
+      <div class="loader-logo">
+        <svg viewBox="0 0 60 60" width="60" height="60">
+          <polygon points="30,2 56,18 56,42 30,58 4,42 4,18" fill="none" stroke="currentColor" stroke-width="1"/>
+          <polygon points="30,12 48,22 48,38 30,48 12,38 12,22" fill="none" stroke="currentColor" stroke-width="1" opacity="0.5"/>
+        </svg>
+      </div>
+      <div class="loader-text">
+        <span>G</span><span>L</span><span>A</span><span>C</span><span>I</span><span>A</span><span>R</span>
+      </div>
+      <div class="loader-bar"><div class="loader-bar-fill" id="loader-bar"></div></div>
+      <div class="loader-percent" id="loader-percent">0</div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo" data-scroll-to="#hero">
+        <span class="nav-logo-mark">
+          <svg viewBox="0 0 24 24" width="22" height="22"><polygon points="12,1 22,7 22,17 12,23 2,17 2,7" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        </span>
+        <span class="nav-logo-text">GLACIAR</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#about" data-scroll-to="#about"><span class="nav-num">01</span>Studio</a></li>
+        <li><a href="#work" data-scroll-to="#work"><span class="nav-num">02</span>Work</a></li>
+        <li><a href="#approach" data-scroll-to="#approach"><span class="nav-num">03</span>Approach</a></li>
+        <li><a href="#contact" data-scroll-to="#contact"><span class="nav-num">04</span>Contact</a></li>
+      </ul>
+      <a href="#contact" data-scroll-to="#contact" class="nav-cta">
+        <span>Start a Project</span>
+        <svg viewBox="0 0 24 24" width="14" height="14"><path d="M5 12h14M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      </a>
+      <button class="nav-menu-btn" id="menu-btn" aria-label="Menu">
+        <span></span><span></span>
+      </button>
+    </div>
+    <div class="nav-progress" id="nav-progress"></div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobile-menu">
+    <ul>
+      <li><a href="#about" data-scroll-to="#about"><i>01</i><span>Studio</span></a></li>
+      <li><a href="#work" data-scroll-to="#work"><i>02</i><span>Work</span></a></li>
+      <li><a href="#approach" data-scroll-to="#approach"><i>03</i><span>Approach</span></a></li>
+      <li><a href="#contact" data-scroll-to="#contact"><i>04</i><span>Contact</span></a></li>
+    </ul>
+    <div class="mobile-menu-footer">
+      <p>hello@glaciar.studio</p>
+      <p>Berlin · New York · Tokyo</p>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-grid-lines">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="hero-content">
+      <div class="hero-meta">
+        <span class="dot"></span>
+        <span>Independent Creative Studio — Est. 2019</span>
+      </div>
+      <h1 class="hero-title">
+        <span class="line-wrap"><span class="hero-word" data-split>Frozen</span></span>
+        <span class="line-wrap"><span class="hero-word italic" data-split>in the</span></span>
+        <span class="line-wrap"><span class="hero-word" data-split>Future.</span></span>
+      </h1>
+      <p class="hero-sub">
+        Wir formen Marken, Produkte und digitale Erlebnisse,
+        <br />die über den Moment hinaus bestehen — wie Kristalle im Eis.
+      </p>
+      <div class="hero-ctas">
+        <a href="#work" data-scroll-to="#work" class="btn btn-primary magnetic">
+          <span>Unsere Arbeit</span>
+          <svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12h14M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        </a>
+        <a href="#contact" data-scroll-to="#contact" class="btn btn-ghost magnetic">
+          <span>Projekt starten</span>
+        </a>
+      </div>
+    </div>
+    <div class="hero-scroll-indicator" id="scroll-ind">
+      <span>Scroll</span>
+      <div class="hero-scroll-line"></div>
+    </div>
+    <div class="hero-time">
+      <span class="time-label">Local Time</span>
+      <span class="time-value" id="clock">—</span>
+    </div>
+    <div class="hero-coords">
+      <span>52.5200° N</span>
+      <span>13.4050° E</span>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <section class="marquee-section">
+    <div class="marquee" id="marquee">
+      <div class="marquee-track">
+        <span>Brand Identity</span><span class="dot-sep">✦</span>
+        <span>Product Design</span><span class="dot-sep">✦</span>
+        <span>WebGL &amp; Motion</span><span class="dot-sep">✦</span>
+        <span>Digital Strategy</span><span class="dot-sep">✦</span>
+        <span>Interactive Film</span><span class="dot-sep">✦</span>
+        <span>Spatial Design</span><span class="dot-sep">✦</span>
+        <span>Brand Identity</span><span class="dot-sep">✦</span>
+        <span>Product Design</span><span class="dot-sep">✦</span>
+        <span>WebGL &amp; Motion</span><span class="dot-sep">✦</span>
+        <span>Digital Strategy</span><span class="dot-sep">✦</span>
+        <span>Interactive Film</span><span class="dot-sep">✦</span>
+        <span>Spatial Design</span><span class="dot-sep">✦</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT / STUDIO -->
+  <section class="about" id="about">
+    <div class="section-label">
+      <span class="section-num">(01)</span>
+      <span class="section-title">Studio</span>
+    </div>
+    <div class="about-grid">
+      <div class="about-intro">
+        <h2 class="reveal-text">
+          Ein Kollektiv aus Designern, Ingenieuren und Geschichtenerzählern. Wir
+          <em>frieren</em> das Chaos der digitalen Welt in klare, unvergessliche Erlebnisse.
+        </h2>
+      </div>
+      <div class="about-text-col">
+        <p class="about-body" data-fade>
+          Glaciar wurde 2019 gegründet und ist ein unabhängiges Studio mit Büros in Berlin, New York und Tokio. Wir arbeiten mit Gründern, Fortune-500-Marken und Kulturinstitutionen zusammen, um die dünne Schicht zwischen Idee und Wirkung zu überbrücken.
+        </p>
+        <p class="about-body" data-fade>
+          Unser Ansatz verbindet handwerkliche Präzision mit experimenteller Technologie — von prozeduralen Shader-Welten bis zu haptischen Print-Systemen. Jedes Projekt wird zu einem Objekt im ewigen Eis: zeitlos, eigenständig, unerschütterlich.
+        </p>
+        <div class="about-stats">
+          <div class="stat" data-fade>
+            <span class="stat-num" data-count="62">0</span>
+            <span class="stat-label">Projekte ausgeliefert</span>
+          </div>
+          <div class="stat" data-fade>
+            <span class="stat-num" data-count="18">0</span>
+            <span class="stat-label">Awwwards &amp; FWA</span>
+          </div>
+          <div class="stat" data-fade>
+            <span class="stat-num" data-count="7">0</span>
+            <span class="stat-label">Jahre im Eis</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK / PROJECTS -->
+  <section class="work" id="work">
+    <div class="section-label">
+      <span class="section-num">(02)</span>
+      <span class="section-title">Selected Work</span>
+    </div>
+    <div class="work-list" id="work-list">
+      <article class="work-item" data-project>
+        <div class="work-item-inner">
+          <div class="work-index">01</div>
+          <div class="work-info">
+            <h3 class="work-name"><span>Meridian Labs</span></h3>
+            <div class="work-meta">
+              <span>Quantum Computing · Brand &amp; Digital</span>
+              <span class="work-year">2025</span>
+            </div>
+          </div>
+          <div class="work-arrow">
+            <svg viewBox="0 0 24 24" width="22" height="22"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+          </div>
+          <div class="work-preview" data-preview="1"></div>
+        </div>
+      </article>
+      <article class="work-item" data-project>
+        <div class="work-item-inner">
+          <div class="work-index">02</div>
+          <div class="work-info">
+            <h3 class="work-name"><span>Northwind Audio</span></h3>
+            <div class="work-meta">
+              <span>Spatial Audio · WebGL Experience</span>
+              <span class="work-year">2025</span>
+            </div>
+          </div>
+          <div class="work-arrow">
+            <svg viewBox="0 0 24 24" width="22" height="22"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+          </div>
+          <div class="work-preview" data-preview="2"></div>
+        </div>
+      </article>
+      <article class="work-item" data-project>
+        <div class="work-item-inner">
+          <div class="work-index">03</div>
+          <div class="work-info">
+            <h3 class="work-name"><span>Aurora Foundation</span></h3>
+            <div class="work-meta">
+              <span>Climate Institution · Identity</span>
+              <span class="work-year">2024</span>
+            </div>
+          </div>
+          <div class="work-arrow">
+            <svg viewBox="0 0 24 24" width="22" height="22"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+          </div>
+          <div class="work-preview" data-preview="3"></div>
+        </div>
+      </article>
+      <article class="work-item" data-project>
+        <div class="work-item-inner">
+          <div class="work-index">04</div>
+          <div class="work-info">
+            <h3 class="work-name"><span>Kōhaku Sake</span></h3>
+            <div class="work-meta">
+              <span>Luxury Goods · Packaging &amp; Film</span>
+              <span class="work-year">2024</span>
+            </div>
+          </div>
+          <div class="work-arrow">
+            <svg viewBox="0 0 24 24" width="22" height="22"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+          </div>
+          <div class="work-preview" data-preview="4"></div>
+        </div>
+      </article>
+      <article class="work-item" data-project>
+        <div class="work-item-inner">
+          <div class="work-index">05</div>
+          <div class="work-info">
+            <h3 class="work-name"><span>Helios Mobility</span></h3>
+            <div class="work-meta">
+              <span>EV Platform · Product Design</span>
+              <span class="work-year">2023</span>
+            </div>
+          </div>
+          <div class="work-arrow">
+            <svg viewBox="0 0 24 24" width="22" height="22"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+          </div>
+          <div class="work-preview" data-preview="5"></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- APPROACH / SERVICES -->
+  <section class="approach" id="approach">
+    <div class="section-label">
+      <span class="section-num">(03)</span>
+      <span class="section-title">Approach</span>
+    </div>
+    <h2 class="approach-headline reveal-text">
+      Drei Phasen. <em>Ein</em> unvergessliches Ergebnis.
+    </h2>
+    <div class="approach-grid">
+      <div class="approach-card" data-fade>
+        <div class="approach-card-num"><span>I</span></div>
+        <h3>Discover &amp; Freeze</h3>
+        <p>Tiefes Eintauchen in Marke, Nutzer und Kontext. Wir kristallisieren die eine Wahrheit heraus, die das Projekt leitet — ein Konzept, das bleibt.</p>
+        <ul>
+          <li>Brand Audit</li>
+          <li>Research &amp; Strategy</li>
+          <li>Narrative Framing</li>
+        </ul>
+      </div>
+      <div class="approach-card" data-fade>
+        <div class="approach-card-num"><span>II</span></div>
+        <h3>Forge &amp; Form</h3>
+        <p>Design, Engineering und Motion werden parallel geschmiedet. Iteration in Echtzeit, gestützt auf Prototypen, die schon wie das Endprodukt wirken.</p>
+        <ul>
+          <li>Identity Systems</li>
+          <li>Product Engineering</li>
+          <li>WebGL &amp; Realtime</li>
+        </ul>
+      </div>
+      <div class="approach-card" data-fade>
+        <div class="approach-card-num"><span>III</span></div>
+        <h3>Launch &amp; Sustain</h3>
+        <p>Launch ist nur der erste Kontakt. Wir begleiten Marken über Jahre hinweg — skalieren, warten und verfeinern, wenn sich der Markt bewegt.</p>
+        <ul>
+          <li>Go-to-Market</li>
+          <li>Performance Tuning</li>
+          <li>Long-term Partnership</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- BIG STATEMENT -->
+  <section class="statement" id="statement">
+    <div class="statement-word" id="statement-word">
+      <span data-word="depth" class="active">Tiefe.</span>
+      <span data-word="precision">Präzision.</span>
+      <span data-word="patience">Geduld.</span>
+      <span data-word="impact">Wirkung.</span>
+    </div>
+    <p class="statement-sub">Wir bauen nicht für Klicks. Wir bauen für Dauer.</p>
+  </section>
+
+  <!-- CONTACT / CTA -->
+  <section class="contact" id="contact">
+    <div class="section-label">
+      <span class="section-num">(04)</span>
+      <span class="section-title">Contact</span>
+    </div>
+    <div class="contact-inner">
+      <h2 class="contact-title reveal-text">
+        Lass uns etwas <em>bauen,</em><br/>
+        das die Zeit <span>überdauert.</span>
+      </h2>
+      <a href="mailto:hello@glaciar.studio" class="contact-mail magnetic">
+        <span>hello@glaciar.studio</span>
+        <svg viewBox="0 0 24 24" width="22" height="22"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+      </a>
+      <div class="contact-grid">
+        <div class="contact-col">
+          <span class="c-label">Berlin (HQ)</span>
+          <span class="c-value">Torstraße 112<br/>10119 Berlin</span>
+        </div>
+        <div class="contact-col">
+          <span class="c-label">New York</span>
+          <span class="c-value">184 Franklin St<br/>Tribeca, NY 10013</span>
+        </div>
+        <div class="contact-col">
+          <span class="c-label">Tokyo</span>
+          <span class="c-value">Shibuya Scramble Sq.<br/>Shibuya-ku, Tōkyō</span>
+        </div>
+        <div class="contact-col">
+          <span class="c-label">Follow</span>
+          <span class="c-value">
+            <a href="#">Instagram</a><br/>
+            <a href="#">Are.na</a><br/>
+            <a href="#">LinkedIn</a>
+          </span>
+        </div>
+      </div>
+    </div>
+    <footer class="footer">
+      <div class="footer-top">
+        <span>© 2026 Glaciar Studio GmbH</span>
+        <span>All Rights Reserved</span>
+        <span>Designed &amp; Frozen in-house</span>
+      </div>
+      <div class="footer-bottom">
+        <a href="#hero" data-scroll-to="#hero" class="footer-back-top">
+          <span>Back to top</span>
+          <svg viewBox="0 0 24 24" width="14" height="14"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        </a>
+      </div>
+    </footer>
+  </section>
+
+  <script type="module" src="/src/js/main.js"></script>
+</body>
+</html>

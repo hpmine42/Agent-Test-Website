@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#05070b"/>
+      <stop offset="1" stop-color="#0a1628"/>
+    </linearGradient>
+    <linearGradient id="title" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#cfe6ff"/>
+      <stop offset="1" stop-color="#4f9eff"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.7" cy="0.3" r="0.6">
+      <stop offset="0" stop-color="#4f9eff" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#4f9eff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <g stroke="#7cc2ff" fill="none" stroke-width="1.2" opacity="0.6">
+    <polygon points="960,120 1080,190 1080,310 960,380 840,310 840,190"/>
+    <polygon points="960,160 1040,210 1040,290 960,340 880,290 880,210" opacity="0.5"/>
+  </g>
+  <g fill="#7cc2ff" opacity="0.8">
+    <circle cx="200" cy="480" r="1.5"/>
+    <circle cx="340" cy="420" r="1"/>
+    <circle cx="500" cy="510" r="1.2"/>
+    <circle cx="700" cy="470" r="1"/>
+    <circle cx="1100" cy="500" r="1.4"/>
+  </g>
+  <text x="80" y="110" font-family="'Space Grotesk', sans-serif" font-size="18" fill="#7b8394" letter-spacing="6">INDEPENDENT CREATIVE STUDIO — EST. 2019</text>
+  <text x="80" y="300" font-family="'Space Grotesk', sans-serif" font-weight="500" font-size="120" fill="url(#title)" letter-spacing="-4">Frozen</text>
+  <text x="80" y="410" font-family="'Instrument Serif', serif" font-style="italic" font-size="120" fill="#a6d4ff" letter-spacing="-2">in the</text>
+  <text x="80" y="520" font-family="'Space Grotesk', sans-serif" font-weight="500" font-size="120" fill="url(#title)" letter-spacing="-4">Future.</text>
+  <text x="80" y="590" font-family="'Space Grotesk', sans-serif" font-size="16" fill="#7b8394" letter-spacing="3">GLACIAR  ✦  BERLIN · NEW YORK · TOKYO</text>
+</svg>
